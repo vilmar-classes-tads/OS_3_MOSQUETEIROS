@@ -6,6 +6,7 @@ public class EditalService {
  private final List<Edital> editais = new ArrayList<>();
  private Long proximoId = 1L;
  public Edital cadastrar(Edital edital) {
+ edital.validarCampos();
  edital.validarDatas();
  edital.setId(proximoId++);
  editais.add(edital);
@@ -22,6 +23,7 @@ public class EditalService {
  "Edital não encontrado: " + id));
  }
  public Edital editar(Long id, Edital dados) {
+ dados.validarCampos();
  dados.validarDatas();
  Edital existente = buscarPorId(id);
  existente.setTitulo(dados.getTitulo());

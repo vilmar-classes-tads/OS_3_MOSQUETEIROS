@@ -22,6 +22,17 @@ public class Edital {
  this.dataInicioAvaliacao = dataInicioAvaliacao;
  this.dataFimAvaliacao = dataFimAvaliacao;
  }
+ public void validarCampos() {
+ if (titulo == null || titulo.isBlank()) {
+ throw new IllegalArgumentException("O título do edital é obrigatório.");
+ }
+ if (numero == null || numero.isBlank()) {
+ throw new IllegalArgumentException("O número do edital é obrigatório.");
+ }
+ if (ano <= 0) {
+ throw new IllegalArgumentException("O ano do edital é obrigatório.");
+ }
+ }
  public void validarDatas() {
  if (dataInicioSubmissao == null || dataFimSubmissao == null
  || dataInicioAvaliacao == null || dataFimAvaliacao == null) {
