@@ -9,7 +9,12 @@ public class UsuarioController {
 private final CadastroUsuarioService service;
 
 public UsuarioController() {
-    this.service = new CadastroUsuarioService();
+    this(new CadastroUsuarioService());
+}
+
+// Permite injetar o service (necessário para testar o controller com Mockito)
+public UsuarioController(CadastroUsuarioService service) {
+    this.service = service;
 }
 
 public String cadastrarUsuario(
