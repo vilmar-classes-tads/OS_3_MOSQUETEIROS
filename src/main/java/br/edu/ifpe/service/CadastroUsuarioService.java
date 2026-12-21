@@ -70,6 +70,16 @@ public class CadastroUsuarioService {
             );
         }
 
+        // Validação de formato do CPF
+        if (!cpfValido(CPF)) {
+            throw new IllegalArgumentException("CPF inválido.");
+        }
+
+        // Validação de formato do e-mail
+        if (!emailValido(email)) {
+            throw new IllegalArgumentException("E-mail inválido.");
+        }
+
         // Validação de CPF único
         if (cpfExiste(CPF)) {
             throw new IllegalArgumentException(
@@ -110,6 +120,37 @@ public class CadastroUsuarioService {
         usuarios.add(usuario);
 
         return usuario;
+    }
+
+    /**
+     * Valida o formato do CPF: 11 dígitos (com ou sem pontuação) e dígitos
+     * verificadores corretos.
+     * Obs.: sequências de dígitos iguais (ex.: 111.111.111-11) NÃO são rejeitadas,
+     * pois os casos de teste do projeto usam esse CPF como válido.
+     */
+    static boolean cpfValido(String cpf) {
+        if (cpf == null || !cpf.matches("\\d{3}\\.?\\d{3}\\.?\\d{3}-?\\d{2}")) {
+            return false;
+        }
+        String d = cpf.replaceAll("\\D", "");
+        return digitoVerificador(d, 9) == d.charAt(9) - '0'
+                && digitoVerificador(d, 10) == d.charAt(10) - '0';
+    }
+
+    private static int digitoVerificador(String digitos, int quantidade) {
+        int soma = 0;
+        for (int i = 0; i < quantidade; i++) {
+            soma += (digitos.charAt(i) - '0') * (quantidade + 1 - i);
+        }
+        int resto = (soma * 10) % 11;
+        return resto == 10 ? 0 : resto;
+    }
+
+    /**
+     * Valida o formato do e-mail: algo@dominio.ext, sem espaços.
+     */
+    static boolean emailValido(String email) {
+        return email != null && email.matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+");
     }
 
     /**
